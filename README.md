@@ -1,2 +1,3 @@
-# personal-finance-tracker-manual-entry-with-dashboard-entries-categories-and-cale
-Exported from Caffeine project: Personal finance tracker (manual entry) with dashboard, entries, categories, and calendar
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

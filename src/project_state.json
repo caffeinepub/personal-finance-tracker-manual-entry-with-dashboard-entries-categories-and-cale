@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Personal finance tracking web app (manual entry only) with clean responsive UI, dashboard, add/edit entries, categories, and calendar, plus global currency preference and developer credit. Newly planned enhancements include month-based filtering for dashboard/reports, paid/upcoming status, recurring expenses, dashboard breakdown, quick-add actions, calendar improvements, visual upcoming alerts, export (CSV/XLSX), monthly summary card, simple bar chart, optional PIN lock, and dark mode (persisted).",
+  "architectural_notes": [
+    "Manual data entry only; no bank or automatic sync integrations.",
+    "Data model: {id, type, amount, category, date, note} with persistence via localStorage or lightweight DB.",
+    "No authentication required; prioritize clarity/minimal UI and responsiveness.",
+    "Add onboarding prompt to ask user country on first use; map country -> currency, with a settings control to override later.",
+    "Persist selected currency preference so it remains consistent across sessions and applies globally to all displayed amounts.",
+    "Month filter applies only to Dashboard and Reports views; include an additional section for content that is not month-filtered.",
+    "Recurring monthly expenses: generate (duplicate) entries for a given month only when the user first selects/views that month (not automatically on month change).",
+    "Add status field for income/expense entries: Upcoming vs Paid/Received; only paid/received affects current balance, upcoming shown separately."
+  ],
+  "known_issues": [
+    "Automated build failed with message \"AI was unable to fulfill your request\" (likely due to request size/complexity); may need incremental builds."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-dashboard-home-page-that-displays-card-based-summaries-for-current-money-savings-upcoming-income-future-dated-upcoming-expenses-future-dated-and-net-balance-calculated-as-current-money-savings-sum-upcoming-income-sum-upcoming-expenses",
+      "title": "Create a Dashboard (Home) page that displays card-based summaries for Current Money, Savings, Upcoming Income (future-dated), Upcoming Expenses (future-dated), and Net Balance calculated as: current money + savings + sum(upcoming income) − sum(upcoming expenses).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-add-edit-data-page-that-allows-manual-creation-and-modification-of-entries-with-fields-type-income-expense-saving-amount-category-purpose-free-text-with-suggested-options-date-calendar-picker-and-optional-note",
+      "title": "Add an Add/Edit Data page that allows manual creation and modification of entries with fields: Type (Income/Expense/Saving), Amount, Category/Purpose (free text with suggested options), Date (calendar picker), and optional Note.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-entry-management-ui-a-list-table-view-of-all-entries-with-filtering-sorting-by-date-and-type-and-actions-to-edit-and-delete-entries",
+      "title": "Implement entry management UI: a list/table view of all entries with filtering/sorting by date and type, and actions to edit and delete entries.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-category-purpose-sections-for-the-fixed-set-of-categories-gym-food-travel-study-emergency-personal-each-category-section-must-show-total-spent-and-upcoming-payments-for-that-category",
+      "title": "Create Category/Purpose sections for the fixed set of categories (Gym, Food, Travel, Study, Emergency, Personal). Each category section must show total spent and upcoming payments for that category.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-monthly-calendar-view-that-marks-income-dates-in-green-and-expense-dates-in-red-and-supports-clicking-a-day-to-show-all-entries-for-that-date-including-savings-entries",
+      "title": "Create a Monthly Calendar view that marks income dates in green and expense dates in red, and supports clicking a day to show all entries for that date (including savings entries).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-wire-the-frontend-to-persistent-storage-using-internet-computer-canister-calls-react-query-for-fetching-mutations-ensuring-all-views-stay-consistent-after-mutations-create-update-delete-current-money-savings-updates",
+      "title": "Wire the frontend to persistent storage using Internet Computer canister calls (React Query for fetching/mutations), ensuring all views stay consistent after mutations (create/update/delete, current money/savings updates).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-clean-minimal-finance-style-visual-theme-consistently-across-the-app-typography-spacing-neutral-palette-with-a-single-accent-color-using-card-based-layouts-and-clear-hierarchy-do-not-use-blue-purple-as-the-primary-theme-colors",
+      "title": "Apply a clean, minimal, finance-style visual theme consistently across the app (typography, spacing, neutral palette with a single accent color), using card-based layouts and clear hierarchy; do not use blue & purple as the primary theme colors.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-frontend-onboarding-that-on-first-use-when-no-currency-preference-is-set-for-the-current-user-prompts-which-country-do-you-live-in-and-saves-the-selection-to-the-backend-then-sets-the-app-s-currency-accordingly",
+      "title": "Add frontend onboarding that, on first use (when no currency preference is set for the current user), prompts: \"Which country do you live in?\" and saves the selection to the backend, then sets the app’s currency accordingly.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-fixed-country-currency-mapping-in-the-frontend-no-external-services-used-to-resolve-a-selected-country-into-currency-formatting-settings-currency-code-and-locale",
+      "title": "Implement a fixed country→currency mapping in the frontend (no external services) used to resolve a selected country into currency formatting settings (currency code and locale).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-manual-currency-switching-control-available-after-onboarding-allowing-the-user-to-change-currency-later-without-re-answering-the-country-prompt-and-persist-the-selection",
+      "title": "Add a manual currency switching control available after onboarding, allowing the user to change currency later (without re-answering the country prompt) and persist the selection.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-currency-formatting-so-that-all-displayed-monetary-values-use-the-selected-currency-preference-instead-of-hardcoded-usd-including-removing-any-literal-fallbacks-e-g-on-categories",
+      "title": "Update currency formatting so that all displayed monetary values use the selected currency preference instead of hardcoded USD/$, including removing any literal \"$\" fallbacks (e.g., on Categories).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-developer-credit-text-kanishk-ashish-dubey-fixed-at-the-extreme-bottom-right-of-the-app-ui-across-all-pages",
+      "title": "Add developer credit text \"Kanishk Ashish Dubey\" fixed at the extreme bottom-right of the app UI across all pages.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-month-selector-jan-dec-that-defaults-to-the-current-month-and-use-it-to-filter-data-for-a-the-dashboard-and-b-a-new-reports-area-page-see-req-16-add-a-separate-section-on-the-dashboard-for-content-that-remains-all-time-not-month-filtered",
+      "title": "Implement a month selector (Jan–Dec) that defaults to the current month, and use it to filter data for (a) the Dashboard and (b) a new Reports area/page (see REQ-16). Add a separate section on the Dashboard for content that remains all-time (not month-filtered).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-reports-area-page-that-is-month-filtered-and-includes-1-a-month-filtered-list-table-view-of-entries-for-the-selected-month-2-a-month-filtered-calendar-view-for-the-selected-month-3-a-monthly-summary-card-total-income-total-expenses-total-savings-net-balance-for-the-selected-month-and-4-a-simple-bar-chart-comparing-income-vs-expenses-for-the-selected-month-all-reports-content-must-update-when-the-selected-month-changes",
+      "title": "Add a Reports area/page that is month-filtered and includes: (1) a month-filtered list/table view of entries for the selected month, (2) a month-filtered calendar view for the selected month, (3) a Monthly Summary card (total income, total expenses, total savings, net balance for the selected month), and (4) a simple bar chart comparing Income vs Expenses for the selected month. All reports content must update when the selected month changes.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-entry-status-field-for-income-and-expense-entries-with-values-upcoming-and-paid-received-paid-received-entries-affect-current-balance-calculations-upcoming-entries-appear-in-a-separate-section-on-the-dashboard-reports-where-relevant",
+      "title": "Add an entry Status field for income and expense entries with values: \"Upcoming\" and \"Paid/Received\". Paid/Received entries affect current balance calculations; Upcoming entries appear in a separate section on the Dashboard/Reports where relevant.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-recurring-expenses-support-add-a-recurring-expense-checkbox-to-expense-entries-with-a-fixed-frequency-of-monthly-when-a-user-first-selects-views-a-month-in-dashboard-month-selector-and-in-reports-automatically-generate-that-month-s-copies-of-recurring-entries-if-they-do-not-already-exist-for-that-month-without-creating-duplicates",
+      "title": "Add Recurring Expenses support: add a \"Recurring Expense\" checkbox to expense entries with a fixed frequency of Monthly. When a user first selects/views a month (in Dashboard month selector and in Reports), automatically generate that month’s copies of recurring entries if they do not already exist for that month, without creating duplicates.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-expandable-balance-breakdown-section-on-the-dashboard-showing-current-money-savings-upcoming-income-upcoming-expenses-using-the-new-status-logic",
+      "title": "Add an expandable \"Balance Breakdown\" section on the Dashboard showing: Current money, Savings, Upcoming income, Upcoming expenses (using the new Status logic).",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-quick-add-income-and-quick-add-expense-buttons-on-the-dashboard-that-immediately-open-the-add-entry-form-with-the-type-preselected-accordingly",
+      "title": "Add \"Quick Add Income\" and \"Quick Add Expense\" buttons on the Dashboard that immediately open the add-entry form with the Type preselected accordingly.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enhance-the-existing-calendar-ui-highlight-today-s-date-keep-green-red-indicators-for-income-expenses-and-when-a-date-is-clicked-show-all-entries-for-that-date-including-amount-type-and-status",
+      "title": "Enhance the existing Calendar UI: highlight today’s date, keep green/red indicators for income/expenses, and when a date is clicked show all entries for that date including amount, type, and status.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-visual-only-upcoming-alerts-on-the-dashboard-no-notifications-e-g-gym-fee-due-in-2-days-derived-from-upcoming-entries-with-due-dates-in-the-near-future",
+      "title": "Add visual-only upcoming alerts on the Dashboard (no notifications), e.g., \"Gym fee due in 2 days\", derived from Upcoming entries with due dates in the near future.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-export-functionality-on-the-reports-page-for-the-currently-selected-month-1-export-to-csv-and-2-export-to-excel-xlsx-exports-must-include-columns-date-type-category-amount-status-notes",
+      "title": "Add export functionality on the Reports page for the currently selected month: (1) Export to CSV and (2) Export to Excel (.xlsx). Exports must include columns: Date, Type, Category, Amount, Status, Notes.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-optional-4-digit-pin-lock-feature-when-enabled-the-app-prompts-for-the-pin-on-site-open-refresh-and-blocks-access-until-the-correct-pin-is-entered-pin-preference-and-verification-data-must-be-stored-in-local-storage-no-backend-auth",
+      "title": "Add an optional 4-digit PIN lock feature. When enabled, the app prompts for the PIN on site open/refresh and blocks access until the correct PIN is entered. PIN preference and verification data must be stored in local storage (no backend/auth).",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-dark-mode-toggle-that-persists-the-user-s-preference-across-sessions-and-uses-soft-dark-colors-suitable-for-a-finance-app-maintain-the-ui-color-rules-green-for-income-red-for-expenses-neutral-blue-for-totals",
+      "title": "Add a Dark Mode toggle that persists the user’s preference across sessions and uses soft dark colors suitable for a finance app. Maintain the UI color rules: green for income, red for expenses, neutral/blue for totals.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Dashboard showing Current Money, Savings, Upcoming Income, Upcoming Expenses, and Net Balance with clean card-based UI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add/Edit entry page with manual form fields: type (income/expense/saving), amount, category/purpose, date picker, optional note",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Category/Purpose sections (Gym, Food, Travel, Study, Emergency, Personal) showing total spent and upcoming payments per category",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Monthly calendar view marking income dates in green and expense dates in red; clicking a date shows all entries for that day",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Persistent data storage using local storage or a simple database with schema: id, type, amount, category, date, note",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Responsive, clean modern finance-style UI for mobile and desktop; no authentication required; charts optional",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement persistent backend data storage for manual finance entries using a simple schema (id, type, amount, category, date, note) and include additional persisted values for Current Money and Savings that are manually set by the user.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "On first use, ask the user which country they live in and set the app currency accordingly; allow manual currency switching later (currency symbol/format applied across all amount displays).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add developer credit text \"Kanishk Ashish Dubey\" fixed at the extreme bottom-right of the app UI.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Persist a per-user currency preference in the backend, including the user’s selected country and the resolved currency settings used for formatting (at minimum: currency code like \"INR\"/\"USD\" and a locale string). Provide backend methods to read and update this preference for the current caller.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Monthly filter: month selector (Jan–Dec) defaulting to current month; dashboard and reports update based on selected month; add separate section for non-month-filtered content",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Entry status for income/expenses: Upcoming vs Paid/Received; dashboard logic separates upcoming and includes paid/received in current balance calculations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Recurring expenses: checkbox + monthly frequency; recurring items duplicate for a month only when the user first selects/views that month",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Dashboard Balance Breakdown: expandable section showing current money, savings, upcoming income, upcoming expenses",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Dashboard quick-add buttons: Quick Add Income and Quick Add Expense that open the add-entry form instantly",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Calendar enhancements: highlight today; keep income green/expense red; clicking a date shows entries with amount, type, and status",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Visual upcoming alerts on dashboard (no notifications), e.g., \"Gym fee due in 2 days\"",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Export current-month data: buttons for CSV and Excel (.xlsx) including Date, Type, Category, Amount, Status, Notes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Monthly Summary card for selected month: total income, total expenses, total savings, net balance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Simple bar chart: Income vs Expenses per month; updates when month changes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Optional PIN lock: 4-digit PIN prompt on site open/refresh; store PIN securely in local storage",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Dark mode toggle with persisted preference; soft dark finance-style palette",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Personal finance tracker (manual entry) with dashboard, entries, categories, and calendar",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

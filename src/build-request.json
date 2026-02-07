@@ -1,0 +1,253 @@
+{
+  "kind": "build_request",
+  "title": "Retry build: add monthly filtering, entry status/recurring expenses, reports, export, PIN lock, and dark mode",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "text": "Implement a month selector (Jan–Dec) that defaults to the current month, and use it to filter data for (a) the Dashboard and (b) a new Reports area/page (see REQ-16). Add a separate section on the Dashboard for content that remains all-time (not month-filtered).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2",
+          "msg-3"
+        ],
+        "quotes": [
+          "Monthly Filter\n\nAdd a month selector dropdown (Jan–Dec).\n\nAll dashboard values, lists, calendar entries, summaries, and charts should update based on the selected month.\n\nDefault to the current month.",
+          "2. only the dashboard and reports",
+          "run the built again"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows a month dropdown with Jan–Dec and defaults to the current month on first load.",
+        "Changing the selected month updates all month-scoped widgets on the Dashboard (monthly summary, charts, monthly entry lists/sections included on dashboard).",
+        "Dashboard also includes a clearly labeled all-time section whose numbers do not change when the month changes.",
+        "Pages outside Dashboard/Reports (e.g., Entries, Categories, Calendar) continue to show all-time data unless they are explicitly part of the Reports area/page."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Add a Reports area/page that is month-filtered and includes: (1) a month-filtered list/table view of entries for the selected month, (2) a month-filtered calendar view for the selected month, (3) a Monthly Summary card (total income, total expenses, total savings, net balance for the selected month), and (4) a simple bar chart comparing Income vs Expenses for the selected month. All reports content must update when the selected month changes.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2"
+        ],
+        "quotes": [
+          "All dashboard values, lists, calendar entries, summaries, and charts should update based on the selected month.",
+          "2. only the dashboard and reports"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new Reports navigation entry is available and routes to a Reports page.",
+        "Reports page includes a month selector and all displayed data is filtered to the selected month.",
+        "Monthly Summary card shows totals for the selected month and updates on month change.",
+        "A simple bar chart (Income vs Expenses) renders and updates on month change.",
+        "Reports entry list/table shows only entries in the selected month and displays friendly empty-state text when none exist.",
+        "Reports calendar shows only the selected month and clicking a day shows all entries for that date (as filtered by the selected month)."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Add an entry Status field for income and expense entries with values: \"Upcoming\" and \"Paid/Received\". Paid/Received entries affect current balance calculations; Upcoming entries appear in a separate section on the Dashboard/Reports where relevant.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "2️⃣ Entry Status (Paid / Upcoming)\n\nAdd a status field for income and expenses:\n\nUpcoming\n\nPaid / Received\n\nDashboard logic:\n\nPaid/received items affect current balance.\n\nUpcoming items appear in a separate section."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Entry create/edit form allows setting Status for income and expense entries.",
+        "Existing entries without a status have a safe default (must not crash UI); status is consistently displayed in tables and date drill-downs.",
+        "Dashboard/Reports computations treat Paid/Received entries as affecting balances as specified, while Upcoming entries are separated into an Upcoming section where applicable.",
+        "Calendar date click/drill-down shows each entry’s amount, type, and status."
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Add Recurring Expenses support: add a \"Recurring Expense\" checkbox to expense entries with a fixed frequency of Monthly. When a user first selects/views a month (in Dashboard month selector and in Reports), automatically generate that month’s copies of recurring entries if they do not already exist for that month, without creating duplicates.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2"
+        ],
+        "quotes": [
+          "3️⃣ Recurring Expenses\n\nAdd a Recurring Expense checkbox.\n\nFrequency: Monthly.\n\nUse for gym, rent, subscriptions.\n\nRecurring items should automatically appear for each month or duplicate when a new month is selected.",
+          "1. when user 1th select the month"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Expense entries can be marked as recurring monthly in the add/edit form.",
+        "When the user switches to a month for the first time in Dashboard/Reports, recurring expenses appear for that month (via auto-generated copies or equivalent persisted instances).",
+        "Switching back and forth between months does not create duplicate recurring instances for the same month.",
+        "Auto-generated recurring instances are persisted (reload still shows them) and behave like normal entries (can be listed, exported, and included in summaries)."
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Add an expandable \"Balance Breakdown\" section on the Dashboard showing: Current money, Savings, Upcoming income, Upcoming expenses (using the new Status logic).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "4️⃣ Dashboard Breakdown View\n\nAdd an expandable Balance Breakdown section showing:\n\nCurrent money\n\nSavings\n\nUpcoming income\n\nUpcoming expenses"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard includes an expandable/collapsible Balance Breakdown section.",
+        "Expanded view lists the four requested lines with currency formatting and consistent color semantics (green income, red expenses, neutral/blue totals).",
+        "Values match the same calculations used elsewhere on the Dashboard for the currently selected month/all-time sections as applicable."
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Add \"Quick Add Income\" and \"Quick Add Expense\" buttons on the Dashboard that immediately open the add-entry form with the Type preselected accordingly.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "5️⃣ Quick Add Buttons\n\nAdd Quick Add Income and Quick Add Expense buttons on the dashboard.\n\nThese should open the add-entry form instantly."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows Quick Add Income and Quick Add Expense buttons.",
+        "Clicking each button navigates to the add-entry form with the correct type preselected.",
+        "User can complete and save the entry as normal and the Dashboard/Reports update accordingly after save."
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Enhance the existing Calendar UI: highlight today’s date, keep green/red indicators for income/expenses, and when a date is clicked show all entries for that date including amount, type, and status.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "6️⃣ Calendar Enhancements\n\nHighlight today’s date.\n\nColor indicators:\n\nGreen → income\n\nRed → expenses\n\nClicking a date shows all entries with amount, type, and status."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Today’s date is visually highlighted in the calendar grid.",
+        "Income days show green indicator and expense days show red indicator (existing behavior preserved).",
+        "The date detail view includes status alongside amount and type for each entry.",
+        "If no entries exist for a selected date, a friendly empty-state message is shown."
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "text": "Add visual-only upcoming alerts on the Dashboard (no notifications), e.g., \"Gym fee due in 2 days\", derived from Upcoming entries with due dates in the near future.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "7️⃣ Visual Upcoming Alerts\n\nShow small dashboard alerts like:\n\n“⚠ Gym fee due in 2 days”\n\nVisual only (no notifications)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard renders a small alerts section when there are qualifying Upcoming items near their due date.",
+        "Alerts are purely visual; there are no push notifications, emails, or external integrations.",
+        "When there are no qualifying upcoming items, show a friendly empty-state message."
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Add export functionality on the Reports page for the currently selected month: (1) Export to CSV and (2) Export to Excel (.xlsx). Exports must include columns: Date, Type, Category, Amount, Status, Notes.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "8️⃣ Export to Excel / CSV\n\nAdd Export buttons:\n\nExport current month data to CSV\n\nExport current month data to Excel (.xlsx)\n\nExport should include:\n\nDate\n\nType\n\nCategory\n\nAmount\n\nStatus\n\nNotes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Reports page has two export buttons: CSV and .xlsx.",
+        "Exported data includes exactly the requested columns and only entries for the currently selected month.",
+        "Downloaded files open successfully in common spreadsheet tools (CSV in Excel/Sheets; .xlsx in Excel/Sheets).",
+        "If there are no entries for the selected month, export buttons remain available but produce a file with headers only (or show a clear message and do not download)."
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "text": "Add an optional 4-digit PIN lock feature. When enabled, the app prompts for the PIN on site open/refresh and blocks access until the correct PIN is entered. PIN preference and verification data must be stored in local storage (no backend/auth).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2"
+        ],
+        "quotes": [
+          "1️⃣1️⃣ PIN Lock (Optional Security)\n\nAdd an optional 4-digit PIN lock.\n\nWhen enabled:\n\nAsk for PIN on site open or refresh.\n\nPIN should be stored securely (local storage).",
+          "2.yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can enable/disable PIN lock and set/change the 4-digit PIN from within the app UI.",
+        "On page load/refresh, if PIN lock is enabled, the app requires PIN entry before showing app content.",
+        "Entering an incorrect PIN shows an English error message and keeps the lock screen active.",
+        "PIN storage uses localStorage and is not stored in plaintext (e.g., store a hash), while still allowing verification."
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "text": "Add a Dark Mode toggle that persists the user’s preference across sessions and uses soft dark colors suitable for a finance app. Maintain the UI color rules: green for income, red for expenses, neutral/blue for totals.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "1️⃣2️⃣ Dark Mode 🌙\n\nAdd a Dark Mode toggle.\n\nRemember user preference across sessions.\n\nUse soft dark colors suitable for finance apps.\n\n🎨 UI / UX Rules\n\nMinimal, clean, finance-style UI.\n\nColor usage:\n\nGreen → income\n\nRed → expenses\n\nBlue / neutral → totals"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A Dark Mode toggle is available in the UI and immediately changes theme.",
+        "Theme preference persists across refreshes via localStorage (or equivalent client persistence).",
+        "Income/expense/totals color semantics remain consistent and readable in dark mode.",
+        "No user-facing text uses emojis; all labels/messages are in English."
+      ]
+    }
+  ],
+  "constraints": [
+    "Manual data entry only; no bank sync.",
+    "No authentication (do not add any new auth system).",
+    "Do not remove existing features; build on top of the current website, not a rebuild.",
+    "Month filtering must apply only to Dashboard and Reports; other pages remain all-time unless explicitly included in Reports.",
+    "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Backend must remain a single Motoko actor; add migration logic only if persistent state schema changes require it."
+  ],
+  "nonGoals": [
+    "Push notifications, background reminders, emails, or SMS alerts.",
+    "Any external banking integrations or automatic transaction syncing.",
+    "Third-party authentication providers (anything other than Internet Identity).",
+    "Complex analytics beyond the requested simple monthly summary and income-vs-expense bar chart."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

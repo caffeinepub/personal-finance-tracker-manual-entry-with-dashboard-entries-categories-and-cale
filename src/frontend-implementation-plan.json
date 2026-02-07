@@ -1,0 +1,348 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "FinanceTracker: Monthly filtering, reports/export, status & recurring UX, PIN lock, and dark mode",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "summary": "Add a Jan–Dec month selector (default current month) that filters Dashboard widgets and introduces an all-time section that never changes with month selection.",
+      "acceptanceCriteria": [
+        "Dashboard shows a month dropdown with Jan–Dec and defaults to the current month on first load.",
+        "Changing the selected month updates all month-scoped widgets on the Dashboard (monthly summary, charts, monthly entry lists/sections included on dashboard).",
+        "Dashboard also includes a clearly labeled all-time section whose numbers do not change when the month changes.",
+        "Pages outside Dashboard/Reports (e.g., Entries, Categories, Calendar) continue to show all-time data unless they are explicitly part of the Reports area/page."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/finance/monthFilter.ts",
+          "operation": "create",
+          "description": "Create shared month-filter utilities (month list Jan–Dec, default current month, month range helpers, and entry-in-month filtering) used by Dashboard and Reports."
+        },
+        {
+          "path": "frontend/src/features/finance/useMonthScope.ts",
+          "operation": "create",
+          "description": "Add a small state hook/provider for the selected month (defaults to current month) and expose setter for Dashboard/Reports usage."
+        },
+        {
+          "path": "frontend/src/components/MonthSelector.tsx",
+          "operation": "create",
+          "description": "Implement a reusable month selector dropdown for Jan–Dec using shadcn-ui Select to keep styling consistent. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Wire the MonthSelector into the Dashboard; split content into a month-scoped section (filtered by selected month) and a clearly labeled all-time section that remains unchanged when month changes."
+        },
+        {
+          "path": "frontend/src/features/finance/selectors.ts",
+          "operation": "modify",
+          "description": "Add month-scoped selector helpers (monthly totals, monthly entry partitions) without affecting existing all-time selectors used by other pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Add a month-filtered Reports page with monthly table, monthly calendar, monthly summary card, and an Income vs Expenses bar chart that all update on month change.",
+      "acceptanceCriteria": [
+        "A new Reports navigation entry is available and routes to a Reports page.",
+        "Reports page includes a month selector and all displayed data is filtered to the selected month.",
+        "Monthly Summary card shows totals for the selected month and updates on month change.",
+        "A simple bar chart (Income vs Expenses) renders and updates on month change.",
+        "Reports entry list/table shows only entries in the selected month and displays friendly empty-state text when none exist.",
+        "Reports calendar shows only the selected month and clicking a day shows all entries for that date (as filtered by the selected month)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ReportsPage.tsx",
+          "operation": "create",
+          "description": "Create the Reports page UI: MonthSelector, month-filtered entry table, month-filtered calendar view with date drill-down, Monthly Summary card, and simple Income vs Expenses bar chart."
+        },
+        {
+          "path": "frontend/src/components/IncomeVsExpensesBarChart.tsx",
+          "operation": "create",
+          "description": "Add a simple bar chart component for Income vs Expenses using basic layout and theme tokens (no complex analytics)."
+        },
+        {
+          "path": "frontend/src/features/finance/calendarModel.ts",
+          "operation": "modify",
+          "description": "Extend calendar helpers to support generating a grid for an explicitly provided month/year and grouping entries for month-filtered calendar use in Reports (without changing existing Calendar page behavior)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register a new /reports route and wire it into the router so it is reachable via navigation."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Add a Reports navigation entry in header and mobile nav using existing shadcn-ui Button styling. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Add entry Status (Upcoming vs Paid/Received) to create/edit, display it consistently, and update Dashboard/Reports calculations and drill-downs to separate Upcoming from Paid/Received.",
+      "acceptanceCriteria": [
+        "Entry create/edit form allows setting Status for income and expense entries.",
+        "Existing entries without a status have a safe default (must not crash UI); status is consistently displayed in tables and date drill-downs.",
+        "Dashboard/Reports computations treat Paid/Received entries as affecting balances as specified, while Upcoming entries are separated into an Upcoming section where applicable.",
+        "Calendar date click/drill-down shows each entry’s amount, type, and status."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/finance/queries.ts",
+          "operation": "modify",
+          "description": "Update finance mutations to send/handle the Status field required by the backend interface for add/update entry, and ensure query invalidation keeps Dashboard/Reports in sync."
+        },
+        {
+          "path": "frontend/src/pages/EntryFormPage.tsx",
+          "operation": "modify",
+          "description": "Add a Status field (Upcoming vs Paid/Received) to the add/edit entry form using shadcn-ui Select, ensure safe defaults for existing entries, and submit status via mutations. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/EntriesPage.tsx",
+          "operation": "modify",
+          "description": "Display Status in the entries table (new column and/or badge) with a safe fallback label for legacy entries."
+        },
+        {
+          "path": "frontend/src/pages/CalendarPage.tsx",
+          "operation": "modify",
+          "description": "In the date drill-down sheet, render each entry’s status alongside amount and type, with a friendly empty-state when no entries exist."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Update Dashboard computations/sections to treat Paid/Received entries as affecting balance-related monthly calculations while grouping Upcoming entries into a separate Upcoming section where relevant."
+        },
+        {
+          "path": "frontend/src/pages/ReportsPage.tsx",
+          "operation": "modify",
+          "description": "Ensure Reports table, calendar drill-down, and monthly totals respect Status logic, separating Upcoming items into a distinct area where applicable."
+        },
+        {
+          "path": "frontend/src/features/finance/selectors.ts",
+          "operation": "modify",
+          "description": "Replace timestamp-only 'upcoming' logic with Status-aware helpers (Upcoming vs Paid/Received), while keeping other pages’ all-time behavior intact unless explicitly used by Dashboard/Reports."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Add recurring expense checkbox (monthly) and ensure recurring expenses appear when a user first selects/views a month in Dashboard/Reports without duplicates.",
+      "acceptanceCriteria": [
+        "Expense entries can be marked as recurring monthly in the add/edit form.",
+        "When the user switches to a month for the first time in Dashboard/Reports, recurring expenses appear for that month (via auto-generated copies or equivalent persisted instances).",
+        "Switching back and forth between months does not create duplicate recurring instances for the same month.",
+        "Auto-generated recurring instances are persisted (reload still shows them) and behave like normal entries (can be listed, exported, and included in summaries)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/finance/queries.ts",
+          "operation": "modify",
+          "description": "Extend add-entry mutation parameters to include isRecurring, aligning with the backend interface, and reuse existing cache invalidation to refresh lists after auto-generation."
+        },
+        {
+          "path": "frontend/src/pages/EntryFormPage.tsx",
+          "operation": "modify",
+          "description": "Add a Recurring Expense checkbox shown for Expense type only (monthly frequency implied) using shadcn-ui Checkbox/Switch and submit isRecurring via mutations. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/finance/useEnsureRecurringForMonth.ts",
+          "operation": "create",
+          "description": "Implement a hook that, when called for a selected month, checks recurring templates against existing entries for that month and triggers creation of missing monthly instances while preventing duplicates."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Call the recurring-month ensure hook when the Dashboard selected month is first viewed/changed, so recurring expenses appear for that month and persist after reload."
+        },
+        {
+          "path": "frontend/src/pages/ReportsPage.tsx",
+          "operation": "modify",
+          "description": "Call the recurring-month ensure hook when the Reports selected month is first viewed/changed, consistent with Dashboard behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Add an expandable Balance Breakdown section on the Dashboard showing Current money, Savings, Upcoming income, and Upcoming expenses using the new Status logic.",
+      "acceptanceCriteria": [
+        "Dashboard includes an expandable/collapsible Balance Breakdown section.",
+        "Expanded view lists the four requested lines with currency formatting and consistent color semantics (green income, red expenses, neutral/blue totals).",
+        "Values match the same calculations used elsewhere on the Dashboard for the currently selected month/all-time sections as applicable."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BalanceBreakdown.tsx",
+          "operation": "create",
+          "description": "Create a reusable expandable Balance Breakdown component using shadcn-ui Accordion/Collapsible patterns and the app’s currency formatting. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Add the Balance Breakdown section to the Dashboard and wire it to the same Status- and month-aware calculations used by the main widgets."
+        },
+        {
+          "path": "frontend/src/features/finance/selectors.ts",
+          "operation": "modify",
+          "description": "Add/select breakdown-specific computed values (current money, savings, upcoming income, upcoming expenses) using Status logic and proper month/all-time scoping as used on Dashboard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Add Quick Add Income/Expense buttons on Dashboard that open the add-entry form with Type preselected.",
+      "acceptanceCriteria": [
+        "Dashboard shows Quick Add Income and Quick Add Expense buttons.",
+        "Clicking each button navigates to the add-entry form with the correct type preselected.",
+        "User can complete and save the entry as normal and the Dashboard/Reports update accordingly after save."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Add Quick Add Income and Quick Add Expense buttons and navigate to the existing add-entry route with a type hint (e.g., search param) so the form preselects accordingly."
+        },
+        {
+          "path": "frontend/src/pages/EntryFormPage.tsx",
+          "operation": "modify",
+          "description": "Read the navigation-provided type hint on first load (add mode) and preselect the matching Type while preserving edit behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "summary": "Enhance Calendar UI by highlighting today, preserving income/expense indicators, and showing amount/type/status in date drill-down.",
+      "acceptanceCriteria": [
+        "Today’s date is visually highlighted in the calendar grid.",
+        "Income days show green indicator and expense days show red indicator (existing behavior preserved).",
+        "The date detail view includes status alongside amount and type for each entry.",
+        "If no entries exist for a selected date, a friendly empty-state message is shown."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CalendarPage.tsx",
+          "operation": "modify",
+          "description": "Strengthen today highlight styling in the calendar grid, keep existing green/red indicators, and include Status in the date drill-down content with a friendly empty state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "summary": "Add visual-only upcoming alerts on Dashboard derived from Upcoming entries with near-future due dates.",
+      "acceptanceCriteria": [
+        "Dashboard renders a small alerts section when there are qualifying Upcoming items near their due date.",
+        "Alerts are purely visual; there are no push notifications, emails, or external integrations.",
+        "When there are no qualifying upcoming items, show a friendly empty-state message."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/finance/upcomingAlerts.ts",
+          "operation": "create",
+          "description": "Add helper logic to derive human-readable alert items from Upcoming entries with due dates within a small configurable time window."
+        },
+        {
+          "path": "frontend/src/components/UpcomingAlerts.tsx",
+          "operation": "create",
+          "description": "Create a compact Dashboard alerts component (visual-only) using shadcn-ui Card/Badge styling with friendly empty state. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Wire the UpcomingAlerts section into the Dashboard and feed it Upcoming entries (Status-based) for the currently selected month where applicable."
+        }
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "summary": "Add month-scoped export (CSV and Excel .xlsx) from Reports for the selected month with specified columns.",
+      "acceptanceCriteria": [
+        "Reports page has two export buttons: CSV and .xlsx.",
+        "Exported data includes exactly the requested columns and only entries for the currently selected month.",
+        "Downloaded files open successfully in common spreadsheet tools (CSV in Excel/Sheets; .xlsx in Excel/Sheets).",
+        "If there are no entries for the selected month, export buttons remain available but produce a file with headers only (or show a clear message and do not download)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/reports/exporters.ts",
+          "operation": "create",
+          "description": "Implement export helpers for (1) CSV generation and download and (2) Excel .xlsx generation and download, using the exact columns: Date, Type, Category, Amount, Status, Notes."
+        },
+        {
+          "path": "frontend/src/pages/ReportsPage.tsx",
+          "operation": "modify",
+          "description": "Add Export CSV and Export Excel buttons to Reports and wire them to the month-filtered data set with proper empty-month behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "summary": "Add an optional local-only 4-digit PIN lock that blocks the app on refresh/open until the correct PIN is entered; store hashed verification data in localStorage.",
+      "acceptanceCriteria": [
+        "User can enable/disable PIN lock and set/change the 4-digit PIN from within the app UI.",
+        "On page load/refresh, if PIN lock is enabled, the app requires PIN entry before showing app content.",
+        "Entering an incorrect PIN shows an English error message and keeps the lock screen active.",
+        "PIN storage uses localStorage and is not stored in plaintext (e.g., store a hash), while still allowing verification."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/pinLock/pinStorage.ts",
+          "operation": "create",
+          "description": "Create localStorage-backed PIN enablement and hashed PIN storage helpers using Web Crypto hashing (no plaintext PIN storage)."
+        },
+        {
+          "path": "frontend/src/features/pinLock/usePinLock.ts",
+          "operation": "create",
+          "description": "Implement a hook that manages lock state, PIN verification, error messaging, and exposes actions to enable/disable/set/change PIN."
+        },
+        {
+          "path": "frontend/src/features/pinLock/PinLockGate.tsx",
+          "operation": "create",
+          "description": "Create a gating component that blocks access to app content until unlocked when PIN lock is enabled, showing a PIN entry UI."
+        },
+        {
+          "path": "frontend/src/components/PinLockSettingsDialog.tsx",
+          "operation": "create",
+          "description": "Add an in-app settings dialog to enable/disable PIN lock and set/change the 4-digit PIN using shadcn-ui Dialog and Input. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap routed app content with the PinLockGate so refresh/open requires PIN when enabled, without adding any authentication system."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Add an accessible entry point to open PIN Lock settings (e.g., a small header button/menu item) without introducing a new top-level route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "summary": "Add a Dark Mode toggle that persists preference across sessions and preserves finance color semantics.",
+      "acceptanceCriteria": [
+        "A Dark Mode toggle is available in the UI and immediately changes theme.",
+        "Theme preference persists across refreshes via localStorage (or equivalent client persistence).",
+        "Income/expense/totals color semantics remain consistent and readable in dark mode.",
+        "No user-facing text uses emojis; all labels/messages are in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ThemeToggle.tsx",
+          "operation": "create",
+          "description": "Create a theme toggle component using next-themes and shadcn-ui Switch/Button patterns; ensure it persists via next-themes localStorage behavior. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Place the Dark Mode toggle in the header (and optionally mobile area) in a way that does not add a new route and keeps labels in English."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Tune dark theme CSS variables for soft finance-appropriate dark colors while preserving semantic usage (green income, red expenses, neutral/blue totals) and overall readability."
+        }
+      ]
+    }
+  ]
+}

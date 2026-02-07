@@ -1,0 +1,233 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-month-selector-jan-dec-that-defaults-to-the-current-month-and-use-it-to-filter-data-for-a-the-dashboard-and-b-a-new-reports-area-page-see-req-16-add-a-separate-section-on-the-dashboard-for-content-that-remains-all-time-not-month-filtered",
+      "featureTitle": "Implement a month selector (Jan–Dec) that defaults to the current month, and use it to filter data for (a) the Dashboard and (b) a new Reports area/page (see REQ-16). Add a separate section on the Dashboard for content that remains all-time (not month-filtered).",
+      "files": [
+        "frontend/src/components/MonthSelector.tsx",
+        "frontend/src/features/finance/selectors.ts",
+        "frontend/src/features/finance/useMonthScope.ts",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-reports-area-page-that-is-month-filtered-and-includes-1-a-month-filtered-list-table-view-of-entries-for-the-selected-month-2-a-month-filtered-calendar-view-for-the-selected-month-3-a-monthly-summary-card-total-income-total-expenses-total-savings-net-balance-for-the-selected-month-and-4-a-simple-bar-chart-comparing-income-vs-expenses-for-the-selected-month-all-reports-content-must-update-when-the-selected-month-changes",
+      "featureTitle": "Add a Reports area/page that is month-filtered and includes: (1) a month-filtered list/table view of entries for the selected month, (2) a month-filtered calendar view for the selected month, (3) a Monthly Summary card (total income, total expenses, total savings, net balance for the selected month), and (4) a simple bar chart comparing Income vs Expenses for the selected month. All reports content must update when the selected month changes.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/components/IncomeVsExpensesBarChart.tsx",
+        "frontend/src/features/finance/calendarModel.ts",
+        "frontend/src/pages/ReportsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-entry-status-field-for-income-and-expense-entries-with-values-upcoming-and-paid-received-paid-received-entries-affect-current-balance-calculations-upcoming-entries-appear-in-a-separate-section-on-the-dashboard-reports-where-relevant",
+      "featureTitle": "Add an entry Status field for income and expense entries with values: \"Upcoming\" and \"Paid/Received\". Paid/Received entries affect current balance calculations; Upcoming entries appear in a separate section on the Dashboard/Reports where relevant.",
+      "files": [
+        "frontend/src/features/finance/queries.ts",
+        "frontend/src/features/finance/selectors.ts",
+        "frontend/src/pages/CalendarPage.tsx",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/EntriesPage.tsx",
+        "frontend/src/pages/EntryFormPage.tsx",
+        "frontend/src/pages/ReportsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-recurring-expenses-support-add-a-recurring-expense-checkbox-to-expense-entries-with-a-fixed-frequency-of-monthly-when-a-user-first-selects-views-a-month-in-dashboard-month-selector-and-in-reports-automatically-generate-that-month-s-copies-of-recurring-entries-if-they-do-not-already-exist-for-that-month-without-creating-duplicates",
+      "featureTitle": "Add Recurring Expenses support: add a \"Recurring Expense\" checkbox to expense entries with a fixed frequency of Monthly. When a user first selects/views a month (in Dashboard month selector and in Reports), automatically generate that month’s copies of recurring entries if they do not already exist for that month, without creating duplicates.",
+      "files": [
+        "frontend/src/features/finance/queries.ts",
+        "frontend/src/features/finance/useEnsureRecurringForMonth.ts",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/EntryFormPage.tsx",
+        "frontend/src/pages/ReportsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-expandable-balance-breakdown-section-on-the-dashboard-showing-current-money-savings-upcoming-income-upcoming-expenses-using-the-new-status-logic",
+      "featureTitle": "Add an expandable \"Balance Breakdown\" section on the Dashboard showing: Current money, Savings, Upcoming income, Upcoming expenses (using the new Status logic).",
+      "files": [
+        "frontend/src/components/BalanceBreakdown.tsx",
+        "frontend/src/features/finance/selectors.ts",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-quick-add-income-and-quick-add-expense-buttons-on-the-dashboard-that-immediately-open-the-add-entry-form-with-the-type-preselected-accordingly",
+      "featureTitle": "Add \"Quick Add Income\" and \"Quick Add Expense\" buttons on the Dashboard that immediately open the add-entry form with the Type preselected accordingly.",
+      "files": [
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/EntryFormPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-enhance-the-existing-calendar-ui-highlight-today-s-date-keep-green-red-indicators-for-income-expenses-and-when-a-date-is-clicked-show-all-entries-for-that-date-including-amount-type-and-status",
+      "featureTitle": "Enhance the existing Calendar UI: highlight today’s date, keep green/red indicators for income/expenses, and when a date is clicked show all entries for that date including amount, type, and status.",
+      "files": [
+        "frontend/src/pages/CalendarPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-visual-only-upcoming-alerts-on-the-dashboard-no-notifications-e-g-gym-fee-due-in-2-days-derived-from-upcoming-entries-with-due-dates-in-the-near-future",
+      "featureTitle": "Add visual-only upcoming alerts on the Dashboard (no notifications), e.g., \"Gym fee due in 2 days\", derived from Upcoming entries with due dates in the near future.",
+      "files": [
+        "frontend/src/components/UpcomingAlerts.tsx",
+        "frontend/src/features/finance/upcomingAlerts.ts",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-22"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-export-functionality-on-the-reports-page-for-the-currently-selected-month-1-export-to-csv-and-2-export-to-excel-xlsx-exports-must-include-columns-date-type-category-amount-status-notes",
+      "featureTitle": "Add export functionality on the Reports page for the currently selected month: (1) Export to CSV and (2) Export to Excel (.xlsx). Exports must include columns: Date, Type, Category, Amount, Status, Notes.",
+      "files": [
+        "frontend/src/features/reports/exporters.ts",
+        "frontend/src/pages/ReportsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-23"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-optional-4-digit-pin-lock-feature-when-enabled-the-app-prompts-for-the-pin-on-site-open-refresh-and-blocks-access-until-the-correct-pin-is-entered-pin-preference-and-verification-data-must-be-stored-in-local-storage-no-backend-auth",
+      "featureTitle": "Add an optional 4-digit PIN lock feature. When enabled, the app prompts for the PIN on site open/refresh and blocks access until the correct PIN is entered. PIN preference and verification data must be stored in local storage (no backend/auth).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/components/PinLockSettingsDialog.tsx",
+        "frontend/src/features/pinLock/PinLockGate.tsx",
+        "frontend/src/features/pinLock/pinStorage.ts",
+        "frontend/src/features/pinLock/usePinLock.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-24"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-dark-mode-toggle-that-persists-the-user-s-preference-across-sessions-and-uses-soft-dark-colors-suitable-for-a-finance-app-maintain-the-ui-color-rules-green-for-income-red-for-expenses-neutral-blue-for-totals",
+      "featureTitle": "Add a Dark Mode toggle that persists the user’s preference across sessions and uses soft dark colors suitable for a finance app. Maintain the UI color rules: green for income, red for expenses, neutral/blue for totals.",
+      "files": [
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/components/ThemeToggle.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-25"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

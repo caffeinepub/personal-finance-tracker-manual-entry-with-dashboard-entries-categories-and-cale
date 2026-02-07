@@ -1,0 +1,237 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T07:01:14.938Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 11,
+    "implemented": 11,
+    "items": [
+      {
+        "id": "REQ-15",
+        "summary": "Implement a month selector (Jan–Dec) that defaults to the current month, and use it to filter data for (a) the Dashboard and (b) a new Reports area/page (see REQ-16). Add a separate section on the Dashboard for content that remains all-time (not month-filtered).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/finance/monthFilter.ts",
+          "frontend/src/features/finance/useMonthScope.ts",
+          "frontend/src/components/MonthSelector.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/features/finance/selectors.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/finance/useMonthScope.ts",
+          "frontend/src/components/MonthSelector.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/features/finance/selectors.ts"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Add a Reports area/page that is month-filtered and includes: (1) a month-filtered list/table view of entries for the selected month, (2) a month-filtered calendar view for the selected month, (3) a Monthly Summary card (total income, total expenses, total savings, net balance for the selected month), and (4) a simple bar chart comparing Income vs Expenses for the selected month. All reports content must update when the selected month changes.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ReportsPage.tsx",
+          "frontend/src/components/IncomeVsExpensesBarChart.tsx",
+          "frontend/src/features/finance/calendarModel.ts",
+          "frontend/src/App.tsx",
+          "frontend/src/components/AppLayout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ReportsPage.tsx",
+          "frontend/src/components/IncomeVsExpensesBarChart.tsx",
+          "frontend/src/features/finance/calendarModel.ts",
+          "frontend/src/App.tsx",
+          "frontend/src/components/AppLayout.tsx"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Add an entry Status field for income and expense entries with values: \"Upcoming\" and \"Paid/Received\". Paid/Received entries affect current balance calculations; Upcoming entries appear in a separate section on the Dashboard/Reports where relevant.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/finance/queries.ts",
+          "frontend/src/pages/EntryFormPage.tsx",
+          "frontend/src/pages/EntriesPage.tsx",
+          "frontend/src/pages/CalendarPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/ReportsPage.tsx",
+          "frontend/src/features/finance/selectors.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/finance/queries.ts",
+          "frontend/src/pages/EntryFormPage.tsx",
+          "frontend/src/pages/EntriesPage.tsx",
+          "frontend/src/pages/CalendarPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/ReportsPage.tsx",
+          "frontend/src/features/finance/selectors.ts"
+        ]
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Add Recurring Expenses support: add a \"Recurring Expense\" checkbox to expense entries with a fixed frequency of Monthly. When a user first selects/views a month (in Dashboard month selector and in Reports), automatically generate that month’s copies of recurring entries if they do not already exist for that month, without creating duplicates.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/finance/queries.ts",
+          "frontend/src/pages/EntryFormPage.tsx",
+          "frontend/src/features/finance/useEnsureRecurringForMonth.ts",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/ReportsPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/finance/queries.ts",
+          "frontend/src/pages/EntryFormPage.tsx",
+          "frontend/src/features/finance/useEnsureRecurringForMonth.ts",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/ReportsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-19",
+        "summary": "Add an expandable \"Balance Breakdown\" section on the Dashboard showing: Current money, Savings, Upcoming income, Upcoming expenses (using the new Status logic).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/BalanceBreakdown.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/features/finance/selectors.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/BalanceBreakdown.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/features/finance/selectors.ts"
+        ]
+      },
+      {
+        "id": "REQ-20",
+        "summary": "Add \"Quick Add Income\" and \"Quick Add Expense\" buttons on the Dashboard that immediately open the add-entry form with the Type preselected accordingly.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/EntryFormPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/EntryFormPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-21",
+        "summary": "Enhance the existing Calendar UI: highlight today’s date, keep green/red indicators for income/expenses, and when a date is clicked show all entries for that date including amount, type, and status.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CalendarPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CalendarPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-22",
+        "summary": "Add visual-only upcoming alerts on the Dashboard (no notifications), e.g., \"Gym fee due in 2 days\", derived from Upcoming entries with due dates in the near future.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/finance/upcomingAlerts.ts",
+          "frontend/src/components/UpcomingAlerts.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/finance/upcomingAlerts.ts",
+          "frontend/src/components/UpcomingAlerts.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-23",
+        "summary": "Add export functionality on the Reports page for the currently selected month: (1) Export to CSV and (2) Export to Excel (.xlsx). Exports must include columns: Date, Type, Category, Amount, Status, Notes.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/reports/exporters.ts",
+          "frontend/src/pages/ReportsPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/reports/exporters.ts",
+          "frontend/src/pages/ReportsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-24",
+        "summary": "Add an optional 4-digit PIN lock feature. When enabled, the app prompts for the PIN on site open/refresh and blocks access until the correct PIN is entered. PIN preference and verification data must be stored in local storage (no backend/auth).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/pinLock/pinStorage.ts",
+          "frontend/src/features/pinLock/usePinLock.ts",
+          "frontend/src/features/pinLock/PinLockGate.tsx",
+          "frontend/src/components/PinLockSettingsDialog.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/AppLayout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/pinLock/pinStorage.ts",
+          "frontend/src/features/pinLock/usePinLock.ts",
+          "frontend/src/features/pinLock/PinLockGate.tsx",
+          "frontend/src/components/PinLockSettingsDialog.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/AppLayout.tsx"
+        ]
+      },
+      {
+        "id": "REQ-25",
+        "summary": "Add a Dark Mode toggle that persists the user’s preference across sessions and uses soft dark colors suitable for a finance app. Maintain the UI color rules: green for income, red for expenses, neutral/blue for totals.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ThemeToggle.tsx",
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ThemeToggle.tsx",
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/index.css"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/components/BalanceBreakdown.tsx",
+    "frontend/src/components/IncomeVsExpensesBarChart.tsx",
+    "frontend/src/components/MonthSelector.tsx",
+    "frontend/src/components/PinLockSettingsDialog.tsx",
+    "frontend/src/components/ThemeToggle.tsx",
+    "frontend/src/components/UpcomingAlerts.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/features/finance/calendarModel.ts",
+    "frontend/src/features/finance/queries.ts",
+    "frontend/src/features/finance/selectors.ts",
+    "frontend/src/features/finance/upcomingAlerts.ts",
+    "frontend/src/features/finance/useEnsureRecurringForMonth.ts",
+    "frontend/src/features/finance/useMonthScope.ts",
+    "frontend/src/features/pinLock/PinLockGate.tsx",
+    "frontend/src/features/pinLock/pinStorage.ts",
+    "frontend/src/features/pinLock/usePinLock.ts",
+    "frontend/src/features/reports/exporters.ts",
+    "frontend/src/index.css",
+    "frontend/src/pages/CalendarPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/EntriesPage.tsx",
+    "frontend/src/pages/EntryFormPage.tsx",
+    "frontend/src/pages/ReportsPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
